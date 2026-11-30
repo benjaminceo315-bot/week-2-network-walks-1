@@ -2,7 +2,7 @@
 
 ## Footprinting & Reconnaissance Report
 
-**Student:** [Your Name]  
+**Student:** benjamin obi chiemego  
 **Program:** Networkwalks Cybersecurity Internship  
 **Batch:** B084C  
 **Week:** 02  
@@ -176,7 +176,7 @@ HTTP headers help identify:
 
 ### Screenshot
 
-![Curl Headers](https://via.placeholder.com/800x400?text=Curl+Headers)
+![Curl Headers](https://github.com/benjaminceo315-bot/week-2-network-walks-1/blob/44a556c1bafd35c03eef14e54d1e03659926f4af/Screenshot%202026-11-29%20205450.png)
 
 `screenshots/curl.png`
 
@@ -214,7 +214,9 @@ Knowledge of a WAF helps attackers understand:
 
 ### Screenshot
 
-![WAFW00F Output](https://via.placeholder.com/800x400?text=WAFW00F+Output)
+![WAFW00F Output](
+https://github.com/benjaminceo315-bot/week-2-network-walks-1/blob/44a556c1bafd35c03eef14e54d1e03659926f4af/Screenshot%202026-11-29%20205118.png
+)
 
 `screenshots/wafw00f.png`
 
@@ -252,7 +254,8 @@ DNS enumeration reveals:
 
 ### Screenshot
 
-![DNSRecon Output](https://via.placeholder.com/800x400?text=DNSRecon+Output)
+![DNSRecon Output](https://github.com/benjaminceo315-bot/week-2-network-walks-1/blob/44a556c1bafd35c03eef14e54d1e03659926f4af/Screenshot%202026-11-29%20205450.png
+)
 
 `screenshots/dnsrecon.png`
 
