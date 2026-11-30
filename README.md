@@ -101,7 +101,7 @@ Technology fingerprinting allows attackers to:
 
 ### Screenshot
 
-![WhatWeb Output](https://via.placeholder.com/800x400?text=WhatWeb+Output)
+![WhatWeb Output](https://github.com/benjaminceo315-bot/week-2-network-walks-1/blob/529a1c00f60b4dcb36be7a25b7a798f8a82e3495/Screenshot%202026-11-29%20202243.png)
 
 `screenshots/whatweb.png`
 
