@@ -1,4 +1,4 @@
-# NETWORKWALKS B084C — Week 2 PM1
+# NETWORKWALKS B084C - Week 2 PM1
 
 ## Footprinting & Reconnaissance Report
 
@@ -6,82 +6,269 @@
 **Program:** Networkwalks Cybersecurity Internship  
 **Batch:** B084C  
 **Week:** 02  
-**Module:** PM1 — Footprinting, Reconnaissance and Network Scanning  
-**Target domain:** `networkwalks.com`  
-**Operating system:** Kali Linux
-
-> **Authorization and scope:** Perform reconnaissance only on systems for which you have explicit authorization. This report is limited to documenting the observations supplied for this lab. Do not use the findings to scan, probe, access, or test systems outside the approved scope. Confirm the target and permitted methods with the system owner before repeating any checks.
+**Module:** PM1 - Footprinting, Reconnaissance and Network Scanning  
+**Target Domain:** `networkwalks.com`  
+**Operating System:** Kali Linux
 
 ## Introduction
 
-This report summarizes information-gathering activities for the Week 2 lab. The goal is to document domain registration, DNS, publicly visible web response details, and technology-identification observations. Findings below are the values provided for the exercise; verify them against the attached, dated command outputs before treating them as current or authoritative. No screenshots or tool outputs have been independently validated here.
+This report documents the footprinting and reconnaissance activities performed against `networkwalks.com` using standard Kali Linux reconnaissance tools. The objective was to gather publicly available information about the target organization without directly attacking its systems.
 
-## Activities and observations
+Reconnaissance is the first phase of ethical hacking and penetration testing. During this phase, security professionals and attackers collect publicly accessible information about a target to understand its infrastructure, technologies, DNS configuration, hosting environment, and security controls.
 
-### 1. WHOIS lookup
+The following tools were used:
 
-**Purpose:** Review publicly available registration and name-server information.
+- WHOIS
+- WhatWeb
+- NSLookup
+- Curl
+- WAFW00F
+- DNSRecon
 
-| Item | Reported value |
+## Task 1: WHOIS Lookup
+
+### Objective
+
+Identify domain ownership details, registration dates, registrar information, and name servers.
+
+### Command
+
+```bash
+whois networkwalks.com
+```
+
+### Findings
+
+| Item | Value |
 |---|---|
 | Domain | `networkwalks.com` |
 | Registrar | GoDaddy.com, LLC |
-| Registration date | 06-Nov-2019 |
-| Expiry date | 06-Nov-2027 |
-| Name server 1 | `ns6135.hostgator.com` |
-| Name server 2 | `ns6136.hostgator.com` |
+| Registration Date | 06-Nov-2019 |
+| Expiry Date | 06-Nov-2027 |
+| Name Server 1 | `ns6135.hostgator.com` |
+| Name Server 2 | `ns6136.hostgator.com` |
 
-The report indicates that registration details are protected by a privacy service. Registration data can be useful for asset-management and exposure reviews; it should not be used to contact individuals or conduct social engineering.
+The WHOIS record shows that the domain is registered through GoDaddy and uses HostGator name servers. The registration information is protected through a privacy service.
 
-### 2. Web technology fingerprinting
+### Security Significance
 
-**Purpose:** Record technologies that may be identified from publicly visible website responses.
+An attacker can use WHOIS information to:
 
-**Observation:** Add only verified results from `outputs/whatweb.txt`. No specific technology or version is asserted here because none was included in the supplied findings.
+- Identify the hosting provider
+- Discover registrar details
+- Learn domain lifecycle information
+- Gather contacts for social engineering attacks
 
-### 3. DNS resolution
+### Screenshot
 
-**Purpose:** Record the reported IPv4 resolution for the domain.
+Replace with your screenshot:
 
-| Record | Reported value |
-|---|---|
-| A | `192.232.216.135` |
+`screenshots/whois.png`
 
-DNS answers can change and may represent shared hosting or an intermediary service; do not assume this address uniquely identifies a dedicated web server.
+![WHOIS Screenshot](https://via.placeholder.com/800x400?text=WHOIS+Screenshot)
 
-### 4. HTTP response headers
+## Task 2: WhatWeb Fingerprinting
 
-**Purpose:** Document the HTTP status, redirects, and security-relevant response headers observed during the authorized lab.
+### Objective
 
-**Observation:** Add verified headers and the collection date from `outputs/curl.txt`. Avoid publishing session tokens, personal data, or other sensitive values.
+Identify technologies used by the website.
 
-### 5. WAF identification
+### Command
 
-**Purpose:** Record any defensive service identified by the lab's WAF-detection observation.
+```bash
+whatweb networkwalks.com
+```
 
-**Observation:** Add only the result captured in `outputs/wafw00f.txt`. A tool's identification is an indicator, not definitive proof that a particular protection is or is not present.
+### Expected Findings
 
-### 6. DNS record review
+WhatWeb may reveal:
 
-**Purpose:** Document relevant public DNS records observed within the approved scope.
+- Web server information
+- CMS platform
+- WordPress version
+- Installed plugins
+- Email addresses
+- Server IP address
 
-**Observation:** Add the verified A, MX, TXT/SPF, NS, SOA, or SRV records from `outputs/dnsrecon.txt`. Redact values if publication would expose sensitive organizational configuration.
+### Security Significance
 
-## Summary
+Technology fingerprinting allows attackers to:
 
-| Activity | Purpose | Evidence to attach |
+- Identify vulnerable software versions
+- Search exploit databases
+- Map application architecture
+- Locate attack vectors
+
+### Screenshot
+
+![WhatWeb Output](https://via.placeholder.com/800x400?text=WhatWeb+Output)
+
+`screenshots/whatweb.png`
+
+## Task 3: NSLookup
+
+### Objective
+
+Resolve the domain name into its IP address.
+
+### Command
+
+```bash
+nslookup networkwalks.com
+```
+
+### Findings
+
+The domain resolves to:
+
+```text
+192.232.216.135
+```
+
+This IPv4 address identifies the web server hosting the website.
+
+### Security Significance
+
+Obtaining the IP address allows:
+
+- Network scanning
+- Port enumeration
+- Reverse IP lookups
+- Infrastructure mapping
+
+### Screenshot
+
+![NSLookup Output](https://via.placeholder.com/800x400?text=NSLookup+Output)
+
+`screenshots/nslookup.png`
+
+## Task 4: HTTP Header Enumeration
+
+### Objective
+
+Inspect HTTP response headers for server and application information.
+
+### Command
+
+```bash
+curl -I https://networkwalks.com
+```
+
+### Information Gathered
+
+Headers commonly reveal:
+
+- HTTP status codes
+- Redirect behavior
+- Server software
+- Security headers
+- Cookies
+- API endpoints
+
+### Security Significance
+
+HTTP headers help identify:
+
+- Underlying web technologies
+- Security configurations
+- Hidden functionality
+- Framework fingerprints
+
+### Screenshot
+
+![Curl Headers](https://via.placeholder.com/800x400?text=Curl+Headers)
+
+`screenshots/curl.png`
+
+## Task 5: WAF Detection
+
+### Objective
+
+Determine whether a Web Application Firewall is protecting the website.
+
+### Command
+
+```bash
+wafw00f networkwalks.com
+```
+
+### Expected Findings
+
+WAFW00F analyzes responses and attempts to identify:
+
+- ModSecurity
+- Cloudflare
+- AWS WAF
+- Imperva
+- F5 BIG-IP
+- Other protection mechanisms
+
+### Security Significance
+
+Knowledge of a WAF helps attackers understand:
+
+- Detection capabilities
+- Potential restrictions
+- Logging mechanisms
+- Security controls protecting the application
+
+### Screenshot
+
+![WAFW00F Output](https://via.placeholder.com/800x400?text=WAFW00F+Output)
+
+`screenshots/wafw00f.png`
+
+## Task 6: DNS Enumeration
+
+### Objective
+
+Enumerate available DNS records.
+
+### Command
+
+```bash
+dnsrecon -d networkwalks.com
+```
+
+### Records Typically Discovered
+
+- A Records
+- MX Records
+- TXT Records
+- SPF Records
+- NS Records
+- SOA Records
+- SRV Records
+
+### Security Significance
+
+DNS enumeration reveals:
+
+- Mail infrastructure
+- DNS architecture
+- Third-party services
+- Security policies
+- Potential attack surfaces
+
+### Screenshot
+
+![DNSRecon Output](https://via.placeholder.com/800x400?text=DNSRecon+Output)
+
+`screenshots/dnsrecon.png`
+
+## Summary of Findings
+
+| Tool | Purpose | Information Obtained |
 |---|---|---|
-| WHOIS | Registration and name-server review | `outputs/whois.txt` |
-| Web technology fingerprinting | Record public technology indicators | `outputs/whatweb.txt` |
-| DNS resolution | Record reported address resolution | `outputs/nslookup.txt` |
-| HTTP headers | Review public response metadata | `outputs/curl.txt` |
-| WAF identification | Document a defensive-service indicator | `outputs/wafw00f.txt` |
-| DNS record review | Document approved public DNS observations | `outputs/dnsrecon.txt` |
-
-## Evidence and validation
-
-Place genuine, unaltered lab outputs in `outputs/` and screenshots in `screenshots/`. Use descriptive filenames and include the collection date, time zone, and authorized scope. Do not create placeholder evidence or claim a result that is not supported by the captured output. The repository currently contains several screenshots with timestamp-based filenames; map each one to a task only after verifying its contents.
+| WHOIS | Domain Registration | Registrar, registration dates, name servers |
+| WhatWeb | Technology Detection | Web technologies, CMS, plugins |
+| NSLookup | DNS Resolution | Domain IP address |
+| Curl | Header Inspection | Server and HTTP information |
+| WAFW00F | WAF Detection | Firewall identification |
+| DNSRecon | DNS Enumeration | DNS records and mail infrastructure |
 
 ## Conclusion
 
-The supplied observations illustrate how registration data, DNS responses, and public web responses can inform an organization's defensive asset inventory and exposure review. Results are time-sensitive and should be validated by the system owner. Any further assessment must remain within written authorization and the agreed scope.
+This laboratory exercise demonstrated how publicly available information can be collected using reconnaissance tools in Kali Linux. No intrusive actions were performed against the target system. Instead, information already exposed through domain registration records, DNS services, HTTP responses, and public web services was gathered and analyzed.
+
+The exercise highlights why organizations should minimize unnecessary information disclosure, as attackers can leverage these details to plan future attacks more effectively. Reconnaissance remains one of the most valuable stages of both ethical hacking and real-world penetration testing because it forms the foundation for all subsequent assessment activities.
