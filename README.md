@@ -65,7 +65,7 @@ Replace with your screenshot:
 
 `screenshots/whois.png`
 
-![WHOIS Screenshot](https://via.placeholder.com/800x400?text=WHOIS+Screenshot)
+![WHOIS Screenshot](https://github.com/benjaminceo315-bot/week-2-network-walks-1/blob/28604b05af783e4452a2092053682a04ad977e2b/Screenshot%202026-11-29%20201251.png)
 
 ## Task 2: WhatWeb Fingerprinting
 
