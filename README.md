@@ -138,7 +138,7 @@ Obtaining the IP address allows:
 
 ### Screenshot
 
-![NSLookup Output](https://via.placeholder.com/800x400?text=NSLookup+Output)
+![NSLookup Output](https://github.com/benjaminceo315-bot/week-2-network-walks-1/blob/d8c734b6c80f02e02c7ca54306bf0d0a8bda85c0/Screenshot%202026-11-30%20123354.png)
 
 `screenshots/nslookup.png`
 
